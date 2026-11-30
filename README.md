@@ -29,6 +29,8 @@ Admin users can add/edit/archive products, upload a cover photo and up to eight 
 
 ## Scroll-driven product gallery
 
+The homepage is one continuous six-zone gallery. Scroll progress drives the camera: arched entrance, ceramic wall, stone center table, oak mug arches, a detail pause, then a pull-back over the final stone table. Pieces are the real catalogue photographs. Which product stands in each architectural slot is stored in `gallery_slots` and edited at `/admin/gallery`; a saved change shows on the homepage without a code change. Inactive shop products can still be placed, but only active ones link to a product page.
+
 `/products` opens with a pinned, scroll-scrubbed story of the featured pieces (falling back to the first three when none are flagged), then the complete filterable archive. No product records or image files are modified. Each chapter reuses that product's existing `image`, name, description and price, and still links into the existing detail page.
 
 Desktop (RTL) mirrors the split: copy on the right (~40%), the photograph as a floating print on the left (~60%). Scroll progress drives a GSAP timeline — the print turns, drifts and scales, then rushes forward until it fills the viewport while the next chapter slides up over it. Chapter fields move from warm paper to burnt clay to kiln black, and the fixed header inverts with them. A `01 / 02 / 03` rail sits on the right edge. Below the story, every product is revealed with a staggered clip and zooms on hover.
