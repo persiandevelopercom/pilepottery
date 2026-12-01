@@ -16,24 +16,24 @@ export const galleryKeys = [
   { p: 0.265, pos: [0.85, 1.52, 12.15], look: [3.7, 1.68, 12.2], fov: 36, dwell: true, focus: 'wall-bird' },
   { p: 0.30, pos: [-0.25, 1.55, 14.35], look: [0.15, 0.95, 18.2], fov: 46, dwell: false, focus: 'center-riser' },
   { p: 0.35, pos: [-2.15, 1.50, 16.85], look: [0.10, 0.95, 18.4], fov: 42, dwell: false, focus: 'center-riser' },
-  { p: 0.405, pos: [-2.15, 1.58, 18.35], look: [0.15, 0.95, 18.55], fov: 34, dwell: true, focus: 'center-riser' },
+  { p: 0.405, pos: [-1.55, 1.52, 16.85], look: [0.25, 0.92, 18.55], fov: 42, dwell: true, focus: 'center-riser' },
   { p: 0.45, pos: [-1.15, 1.55, 21.15], look: [-2.80, 1.35, 24.6], fov: 46, dwell: false, focus: 'mug-shelf' },
   { p: 0.50, pos: [0.25, 1.52, 23.85], look: [-3.35, 1.40, 24.3], fov: 40, dwell: false, focus: 'mug-shelf' },
   { p: 0.55, pos: [-1.45, 1.5, 26.7], look: [-3.9, 1.32, 26.75], fov: 36, dwell: true, focus: 'mug-niche' },
-  { p: 0.60, pos: [0.05, 1.55, 29.55], look: [0.10, 1.15, 33.2], fov: 44, dwell: false, focus: 'detail-hero' },
-  { p: 0.68, pos: [0.00, 1.46, 31.45], look: [0.04, 1.18, 33.25], fov: 34, dwell: false, focus: 'detail-hero' },
-  { p: 0.75, pos: [0.00, 1.26, 32.15], look: [0.04, 1.20, 33.30], fov: 24, dwell: true, focus: 'detail-hero' },
+  { p: 0.60, pos: [0.05, 1.55, 29.55], look: [0.10, 1.02, 33.2], fov: 44, dwell: false, focus: 'detail-hero' },
+  { p: 0.68, pos: [0.00, 1.32, 31.15], look: [0.10, 0.96, 33.30], fov: 36, dwell: false, focus: 'detail-hero' },
+  { p: 0.75, pos: [-0.06, 1.16, 31.50], look: [0.14, 0.90, 33.38], fov: 30, dwell: true, focus: 'detail-hero' },
   { p: 0.80, pos: [0.20, 1.58, 35.20], look: [0.00, 0.85, 40.5], fov: 46, dwell: false, focus: 'final-hero' },
   { p: 0.88, pos: [0.05, 1.50, 37.85], look: [0.00, 0.82, 40.45], fov: 40, dwell: true, focus: 'final-hero' },
-  { p: 0.94, pos: [0.10, 1.88, 35.30], look: [0.00, 0.75, 40.5], fov: 54, dwell: true, focus: 'final-hero' },
-  { p: 1.00, pos: [-0.10, 2.15, 34.35], look: [0.10, 0.70, 40.8], fov: 62, dwell: true, focus: 'final-hero' }
+  { p: 0.94, pos: [0.00, 1.78, 34.15], look: [0.00, 0.80, 40.5], fov: 52, dwell: true, focus: 'final-hero' },
+  { p: 1.00, pos: [-0.12, 2.02, 33.95], look: [0.10, 0.76, 40.55], fov: 58, dwell: true, focus: 'final-hero' }
 ]
 
 const ribZ = [7.2, 14.8, 22.4, 30.0, 36.6]
 export const galleryBlocks = [
   { minX: -0.98, maxX: 0.98, minZ: 2.95, maxZ: 4.30 },
   { minX: -1.40, maxX: 1.95, minZ: 17.65, maxZ: 19.50 },
-  { minX: -0.38, maxX: 0.48, minZ: 32.90, maxZ: 33.65 },
+  { minX: -0.48, maxX: 0.6, minZ: 32.92, maxZ: 33.66 },
   { minX: 0.90, maxX: 1.65, minZ: 33.55, maxZ: 34.30 },
   { minX: -2.15, maxX: 2.15, minZ: 39.75, maxZ: 41.15 },
   { minX: -3.95, maxX: -1.22, minZ: -0.32, maxZ: 0.32 },
@@ -130,15 +130,15 @@ function mulberry32(seed) {
 export async function mountGallery({ canvas, cta, bar, track, placements = [], onFrame, onOpen }) {
   const mobile = Math.min(innerWidth, innerHeight) < 820
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: !mobile, powerPreference: 'high-performance' })
-  renderer.setPixelRatio(Math.min(devicePixelRatio || 1, mobile ? 1.25 : 1.6))
+  renderer.setPixelRatio(Math.min(devicePixelRatio || 1, mobile ? 1.15 : 1.5))
   renderer.outputColorSpace = THREE.SRGBColorSpace
   renderer.toneMapping = THREE.ACESFilmicToneMapping
   renderer.toneMappingExposure = 0.96
   renderer.shadowMap.enabled = !mobile
   renderer.shadowMap.type = THREE.PCFSoftShadowMap
   const scene = new THREE.Scene()
-  scene.background = new THREE.Color(0xf6efe4)
-  scene.fog = new THREE.Fog(0xf4e7d6, 22, 78)
+  scene.background = new THREE.Color(0xf7f1e8)
+  scene.fog = new THREE.Fog(0xf6efe4, 28, 90)
   const camera = new THREE.PerspectiveCamera(48, 1, 0.08, 80)
   const disposables = []
   const fx = []
@@ -171,13 +171,14 @@ export async function mountGallery({ canvas, cta, bar, track, placements = [], o
       g.fill()
     }
   }
-  const plasterMap = painted(512, 512, (g, w, h) => {
-    g.fillStyle = '#f1e4d2'
+  const texSize = mobile ? 384 : 512
+  const plasterMap = painted(texSize, texSize, (g, w, h) => {
+    g.fillStyle = '#f4eadc'
     g.fillRect(0, 0, w, h)
-    for (let i = 0; i < 1800; i++) {
-      const v = 180 + rand() * 50
-      g.fillStyle = `rgba(${v},${v - 12},${v - 28},${0.05 + rand() * 0.09})`
-      g.fillRect(rand() * w, rand() * h, 2 + rand() * 8, 2 + rand() * 6)
+    for (let i = 0; i < 2200; i++) {
+      const v = 214 + rand() * 36
+      g.fillStyle = `rgba(${v},${v - 8},${v - 22},${0.035 + rand() * 0.07})`
+      g.fillRect(rand() * w, rand() * h, 1 + rand() * 5, 1 + rand() * 4)
     }
   })
   const plasterNormal = painted(256, 256, (g, w, h) => {
@@ -204,41 +205,41 @@ export async function mountGallery({ canvas, cta, bar, track, placements = [], o
     }
     g.putImageData(out, 0, 0)
   }, false)
-  const stoneMap = painted(512, 512, (g, w, h) => {
-    g.fillStyle = '#e7d3b8'
+  const stoneMap = painted(texSize, texSize, (g, w, h) => {
+    g.fillStyle = '#efe3d2'
     g.fillRect(0, 0, w, h)
-    for (let y = 0; y < h; y += 3) {
-      const shift = Math.sin(y * 0.08) * 10
-      g.strokeStyle = `rgba(${150 + rand() * 40},${120 + rand() * 30},${90},${0.08 + rand() * 0.12})`
+    for (let i = 0; i < 1600; i++) {
+      const v = 170 + rand() * 60
+      g.fillStyle = `rgba(${v},${v - 18},${v - 40},${0.04 + rand() * 0.1})`
       g.beginPath()
-      g.moveTo(0, y)
-      g.bezierCurveTo(w * 0.3, y + shift, w * 0.6, y - shift, w, y + shift * 0.3)
-      g.stroke()
-    }
-    for (let i = 0; i < 900; i++) {
-      g.fillStyle = `rgba(120,90,55,${0.05 + rand() * 0.15})`
-      g.beginPath()
-      g.ellipse(rand() * w, rand() * h, 1 + rand() * 2.4, 0.6 + rand(), rand() * 6, 0, Math.PI * 2)
+      g.ellipse(rand() * w, rand() * h, 0.6 + rand() * 2.2, 0.4 + rand() * 1.2, rand() * 6, 0, Math.PI * 2)
       g.fill()
     }
+    for (let i = 0; i < 40; i++) {
+      g.strokeStyle = `rgba(176,148,112,${0.05 + rand() * 0.06})`
+      g.beginPath()
+      const y = rand() * h
+      g.moveTo(0, y)
+      g.bezierCurveTo(w * 0.3, y + 6, w * 0.7, y - 4, w, y + 2)
+      g.stroke()
+    }
   })
-  const woodMap = painted(512, 256, (g, w, h) => {
-    g.fillStyle = '#8a5a34'
+  const woodMap = painted(texSize, texSize / 2, (g, w, h) => {
+    g.fillStyle = '#c6a36e'
     g.fillRect(0, 0, w, h)
     for (let y = 0; y < h; y++) {
-      const n = Math.sin(y * 0.35) * 18 + (rand() - 0.5) * 10
-      g.fillStyle = `rgba(${90 + n},${48 + n * 0.4},${22},${0.18 + rand() * 0.2})`
+      const n = Math.sin(y * 0.55) * 8
+      g.fillStyle = `rgba(${120 + n},${78 + n * 0.3},${40},${0.05 + rand() * 0.08})`
       g.fillRect(0, y, w, 1)
     }
   })
-  const plaster = new THREE.MeshStandardMaterial({ map: plasterMap, normalMap: plasterNormal, normalScale: new THREE.Vector2(0.28, 0.28), roughness: 0.94, metalness: 0 })
-  const stone = new THREE.MeshStandardMaterial({ map: stoneMap, normalMap: plasterNormal, roughness: 0.82, metalness: 0.02, color: 0xf3e6d4 })
-  const stoneDark = new THREE.MeshStandardMaterial({ map: stoneMap, roughness: 0.88, metalness: 0.02, color: 0xd9c3a6 })
-  const wood = new THREE.MeshStandardMaterial({ map: woodMap, roughness: 0.62, metalness: 0.02, color: 0xfff1e4 })
-  const cream = new THREE.MeshStandardMaterial({ color: 0xf6ecdf, roughness: 0.9 })
-  const leafMat = new THREE.MeshStandardMaterial({ color: 0x556043, roughness: 0.8 })
-  const leafMat2 = new THREE.MeshStandardMaterial({ color: 0x6d734c, roughness: 0.75 })
-  const emissive = new THREE.MeshStandardMaterial({ color: 0xffe0bf, emissive: 0xffb56a, emissiveIntensity: 0.7, roughness: 0.45 })
+  const plaster = new THREE.MeshStandardMaterial({ map: plasterMap, normalMap: plasterNormal, normalScale: new THREE.Vector2(0.1, 0.1), roughness: 0.94, metalness: 0 })
+  const stone = new THREE.MeshStandardMaterial({ map: stoneMap, normalMap: plasterNormal, normalScale: new THREE.Vector2(0.28, 0.28), roughness: 0.82, metalness: 0.02, color: 0xf4e7d6 })
+  const stoneDark = new THREE.MeshStandardMaterial({ map: stoneMap, roughness: 0.88, metalness: 0.02, color: 0xe4d0b8 })
+  const wood = new THREE.MeshStandardMaterial({ map: woodMap, roughness: 0.62, metalness: 0.02, color: 0xf3e2c8 })
+  const leafMat = new THREE.MeshStandardMaterial({ color: 0x5d6a3e, roughness: 0.84 })
+  const leafMat2 = new THREE.MeshStandardMaterial({ color: 0x8b9460, roughness: 0.8 })
+  const emissive = new THREE.MeshStandardMaterial({ color: 0xf6e2c4, emissive: 0xf0c48a, emissiveIntensity: 0.28, roughness: 0.5 })
   const whiteTex = painted(2, 2, g => { g.fillStyle = '#fff'; g.fillRect(0, 0, 2, 2) }, false)
 
   const planeCache = new Map()
@@ -365,13 +366,12 @@ export async function mountGallery({ canvas, cta, bar, track, placements = [], o
       const led = add(new THREE.Mesh(new THREE.BoxGeometry(0.012, 0.008, width - 0.18), emissive))
       led.position.set(face + side * 0.06, y - 0.02, z)
       fx.push(led)
-      const glow = new THREE.PointLight(0xffc48a, woodLined ? 0.35 : 0.2, 1.8, 2)
-      glow.position.set(face + side * 0.12, y - 0.04, z)
-      scene.add(glow)
     }
-    const nicheLight = new THREE.PointLight(0xffc990, woodLined ? 0.7 : 0.45, 2.6, 2)
-    nicheLight.position.set(face + side * depth * 0.45, spring + width * 0.2, z)
-    scene.add(nicheLight)
+    if (!mobile) {
+      const nicheLight = new THREE.PointLight(0xffc990, woodLined ? 0.28 : 0.18, 2.2, 2)
+      nicheLight.position.set(face + side * depth * 0.45, spring + width * 0.15, z)
+      scene.add(nicheLight)
+    }
     return { face, back, sill, z, width }
   }
 
@@ -396,7 +396,7 @@ export async function mountGallery({ canvas, cta, bar, track, placements = [], o
       if (i === 0) shape.moveTo(px, py)
       else shape.lineTo(px, py)
     }
-    const top = new THREE.ExtrudeGeometry(shape, { depth: 0.11, bevelEnabled: true, bevelThickness: 0.03, bevelSize: 0.045, bevelSegments: 2, curveSegments: 2 })
+    const top = new THREE.ExtrudeGeometry(shape, { depth: 0.1, bevelEnabled: true, bevelThickness: 0.045, bevelSize: 0.07, bevelSegments: 3, curveSegments: 3 })
     top.rotateX(-Math.PI / 2)
     top.computeBoundingBox()
     top.translate(0, -top.boundingBox.max.y, 0)
@@ -411,7 +411,7 @@ export async function mountGallery({ canvas, cta, bar, track, placements = [], o
       if (i === 0) footShape.moveTo(px, py)
       else footShape.lineTo(px, py)
     }
-    const foot = new THREE.ExtrudeGeometry(footShape, { depth: height - 0.12, bevelEnabled: true, bevelThickness: 0.04, bevelSize: 0.05, bevelSegments: 2, curveSegments: 2 })
+    const foot = new THREE.ExtrudeGeometry(footShape, { depth: Math.max(0.18, height - 0.16), bevelEnabled: true, bevelThickness: 0.06, bevelSize: 0.08, bevelSegments: 3, curveSegments: 3 })
     foot.rotateX(-Math.PI / 2)
     foot.computeBoundingBox()
     foot.translate(0, -foot.boundingBox.max.y, 0)
@@ -443,50 +443,187 @@ export async function mountGallery({ canvas, cta, bar, track, placements = [], o
     return h + 0.035
   }
   function plant(x, z, scale = 1) {
-    const pts = [new THREE.Vector2(0.001, 0), new THREE.Vector2(0.12, 0.02), new THREE.Vector2(0.16, 0.16), new THREE.Vector2(0.1, 0.28), new THREE.Vector2(0.045, 0.3), new THREE.Vector2(0.001, 0.3)]
-    const vase = add(new THREE.Mesh(new THREE.LatheGeometry(pts, 20), stoneDark))
+    const pts = [new THREE.Vector2(0.001, 0), new THREE.Vector2(0.14, 0.02), new THREE.Vector2(0.18, 0.16), new THREE.Vector2(0.1, 0.3), new THREE.Vector2(0.05, 0.36), new THREE.Vector2(0.001, 0.36)]
+    const vase = add(new THREE.Mesh(new THREE.LatheGeometry(pts, 22), stoneDark))
     vase.scale.setScalar(scale)
     vase.position.set(x, 0, z)
     vase.castShadow = true
-    for (let i = 0; i < 11; i++) {
-      const leaf = add(new THREE.Mesh(new THREE.SphereGeometry(0.09 * scale, 8, 6), i % 2 ? leafMat : leafMat2))
-      leaf.scale.set(1.1, 0.45, 0.7)
-      const ang = i * 0.9
-      leaf.position.set(x + Math.cos(ang) * 0.12 * scale, 0.38 * scale + (i % 4) * 0.07 * scale, z + Math.sin(ang) * 0.1 * scale)
-      leaf.rotation.z = ang
+    const stemMat = new THREE.MeshStandardMaterial({ color: 0x6a7348, roughness: 0.86 })
+    for (let i = 0; i < 4; i++) {
+      const ang = i * 1.5 + 0.3
+      const stem = add(new THREE.Mesh(new THREE.CylinderGeometry(0.007 * scale, 0.012 * scale, 0.58 * scale, 5), stemMat))
+      stem.position.set(x + Math.cos(ang) * 0.03 * scale, 0.55 * scale, z + Math.sin(ang) * 0.03 * scale)
+      stem.rotation.z = Math.cos(ang) * 0.4
+      stem.rotation.x = Math.sin(ang) * 0.28
+    }
+    const leaves = mobile ? 8 : 18
+    for (let i = 0; i < leaves; i++) {
+      const leaf = add(new THREE.Mesh(new THREE.SphereGeometry(0.04 * scale, 6, 4), i % 2 ? leafMat : leafMat2))
+      leaf.scale.set(0.5, 1.7, 0.22)
+      const ang = i * 0.85
+      leaf.position.set(
+        x + Math.cos(ang) * (0.05 + (i % 3) * 0.035) * scale,
+        (0.46 + (i % 5) * 0.08) * scale,
+        z + Math.sin(ang) * 0.07 * scale
+      )
+      leaf.rotation.z = ang * 0.4
+      leaf.rotation.y = ang
     }
   }
 
-  const entranceTop = organicTable(0, 3.58, 0.82, 0.5, 0.74)
-  const centerTop = organicTable(0.28, 18.55, 1.5, 0.78, 0.76)
+  const entranceTop = organicTable(0, 3.58, 0.92, 0.56, 0.74)
+  const centerTop = organicTable(0.28, 18.55, 1.55, 0.82, 0.76)
   const centerRiser = riser(-0.05, centerTop, 18.35, 0.16, 0.11)
   const centerSide = riser(0.78, centerTop, 19.15, 0.13, 0.07)
-  const detailTop = plinth(0.04, 33.25, 0.52, 0.46, 0.98)
+  const detailTop = plinth(0.06, 33.28, 1.05, 0.72, 0.74)
   const smallTop = plinth(1.28, 33.95, 0.42, 0.36, 0.7)
-  const finalTop = organicTable(0, 40.45, 2.0, 0.58, 0.72)
-  plant(-2.65, 40.35, 1.15)
-  plant(-2.55, 37.15, 0.85)
-  plant(-2.55, 6.15, 0.75)
+  const finalTop = organicTable(0, 40.45, 2.15, 0.62, 0.7)
+  plant(-2.35, 1.25, 1.25)
+  plant(2.55, 6.6, 0.95)
+  plant(-2.45, 17.2, 1.15)
+  plant(2.45, 38.7, 1.25)
+  plant(-2.55, 40.7, 1.0)
+  function tallVase(x, z, scale = 1, y = 0) {
+    const pts = [
+      new THREE.Vector2(0.001, 0), new THREE.Vector2(0.11, 0.02), new THREE.Vector2(0.14, 0.18),
+      new THREE.Vector2(0.08, 0.42), new THREE.Vector2(0.1, 0.62), new THREE.Vector2(0.07, 0.78), new THREE.Vector2(0.001, 0.8)
+    ]
+    const vase = add(new THREE.Mesh(new THREE.LatheGeometry(pts, 18), stone))
+    vase.scale.setScalar(scale)
+    vase.position.set(x, y, z)
+    vase.castShadow = true
+  }
+  tallVase(4.08, 10.25, 0.55, 1.02)
+  tallVase(2.55, 15.5, 0.95)
+  tallVase(-2.4, 20.4, 0.85)
+  function motifTexture(kind) {
+    return painted(256, 256, (g, w, h) => {
+      g.fillStyle = '#f4e7d6'
+      g.beginPath()
+      g.arc(w / 2, h / 2, w / 2 - 2, 0, Math.PI * 2)
+      g.fill()
+      g.strokeStyle = '#c9ae90'
+      g.lineWidth = 12
+      g.stroke()
+      g.save()
+      g.translate(w / 2, h / 2)
+      g.strokeStyle = '#b08968'
+      g.fillStyle = '#c4a07a'
+      g.lineWidth = 4
+      g.lineCap = 'round'
+      if (kind === 'leaf') {
+        g.rotate(-0.5)
+        g.beginPath()
+        g.moveTo(0, 72)
+        g.bezierCurveTo(58, 18, 42, -46, 0, -74)
+        g.bezierCurveTo(-42, -46, -58, 18, 0, 72)
+        g.fill()
+        g.beginPath()
+        g.moveTo(0, 58)
+        g.lineTo(0, -58)
+        g.stroke()
+      } else if (kind === 'spiral') {
+        g.beginPath()
+        for (let a = 0; a < 16; a += 0.18) {
+          const r = 6 + a * 4.4
+          const px = Math.cos(a) * r
+          const py = Math.sin(a) * r
+          if (a === 0) g.moveTo(px, py)
+          else g.lineTo(px, py)
+        }
+        g.stroke()
+      } else if (kind === 'sun') {
+        g.beginPath()
+        g.arc(0, 0, 16, 0, Math.PI * 2)
+        g.fill()
+        for (let i = 0; i < 16; i++) {
+          const a = (i / 16) * Math.PI * 2
+          g.beginPath()
+          g.moveTo(Math.cos(a) * 26, Math.sin(a) * 26)
+          g.lineTo(Math.cos(a) * 78, Math.sin(a) * 78)
+          g.stroke()
+        }
+      } else if (kind === 'tree') {
+        g.fillRect(-5, 8, 10, 58)
+        g.beginPath()
+        g.arc(0, -8, 38, 0, Math.PI * 2)
+        g.fill()
+      } else {
+        for (let i = 0; i < 8; i++) {
+          g.rotate(Math.PI / 4)
+          g.beginPath()
+          g.ellipse(28, 0, 26, 12, 0, 0, Math.PI * 2)
+          g.fill()
+        }
+        g.beginPath()
+        g.arc(0, 0, 10, 0, Math.PI * 2)
+        g.fill()
+      }
+      g.restore()
+    })
+  }
+  function relief(x, y, z, rotY, radius, kind) {
+    const mat = new THREE.MeshStandardMaterial({ map: motifTexture(kind), roughness: 0.8, color: 0xfff7ef })
+    const disc = add(new THREE.Mesh(new THREE.CircleGeometry(radius, 40), mat))
+    disc.position.set(x, y, z)
+    disc.rotation.y = rotY
+    const rim = add(new THREE.Mesh(new THREE.TorusGeometry(radius * 0.96, 0.012, 6, 32), stoneDark))
+    rim.position.set(x - Math.sin(rotY) * 0.01, y, z + Math.cos(rotY) * 0.01)
+    rim.rotation.y = rotY
+  }
+  // Decorative reliefs. These are not catalogue products.
+  relief(3.7, 2.52, 7.45, -Math.PI / 2, 0.22, 'sun')
+  relief(3.7, 2.58, 11.02, -Math.PI / 2, 0.18, 'leaf')
+  relief(3.7, 1.15, 7.55, -Math.PI / 2, 0.15, 'spiral')
+  relief(3.7, 2.2, 15.2, -Math.PI / 2, 0.2, 'tree')
+  function fillerCup(x, y, z, color) {
+    const mat = new THREE.MeshStandardMaterial({ color, roughness: 0.5 })
+    const pts = [
+      new THREE.Vector2(0.001, 0), new THREE.Vector2(0.046, 0), new THREE.Vector2(0.058, 0.018),
+      new THREE.Vector2(0.052, 0.09), new THREE.Vector2(0.04, 0.1), new THREE.Vector2(0.001, 0.1)
+    ]
+    const cup = add(new THREE.Mesh(new THREE.LatheGeometry(pts, 14), mat))
+    cup.position.set(x, y, z)
+    cup.castShadow = true
+  }
+  fillerCup(-4.12, 1.32, 24.02, 0xf6f1e8)
+  fillerCup(-4.12, 1.32, 24.68, 0xd5d8c4)
+  fillerCup(-4.1, 0.92, 26.42, 0xe7d3b0)
+  fillerCup(-4.1, 1.36, 27.08, 0xf3eee4)
+  fillerCup(-4.12, 1.32, 28.78, 0xd7c4a4)
+  function fillerBowl(x, y, z, s = 1) {
+    const pts = [new THREE.Vector2(0.001, 0.008), new THREE.Vector2(0.09, 0.008), new THREE.Vector2(0.11, 0.04), new THREE.Vector2(0.001, 0.04)]
+    const bowl = add(new THREE.Mesh(new THREE.LatheGeometry(pts, 18), stone))
+    bowl.scale.setScalar(s)
+    bowl.position.set(x, y, z)
+    bowl.castShadow = true
+  }
+  fillerBowl(-0.85, centerTop, 18.85, 1)
+  fillerBowl(1.15, centerTop, 18.15, 0.8)
+  const flower = add(new THREE.Mesh(new THREE.LatheGeometry([
+    new THREE.Vector2(0.001, 0.012), new THREE.Vector2(0.16, 0.012), new THREE.Vector2(0.2, 0.04),
+    new THREE.Vector2(0.18, 0.065), new THREE.Vector2(0.001, 0.065)
+  ], 28), stone))
+  flower.position.set(0.24, detailTop, 33.46)
+  flower.castShadow = true
+  const flowerFace = add(new THREE.Mesh(new THREE.CircleGeometry(0.15, 28), new THREE.MeshStandardMaterial({ map: motifTexture('flower'), roughness: 0.72, color: 0xfff8f2 })))
+  flowerFace.rotation.x = -Math.PI / 2
+  flowerFace.position.set(0.24, detailTop + 0.04, 33.46)
 
   // Plain backdrop behind the detail piece.
   // Lights: warm sun from the entrance, ceiling wells, focused product spots.
-  scene.add(new THREE.HemisphereLight(0xfff4e6, 0xe4d2bc, 0.55))
-  scene.add(new THREE.AmbientLight(0xfff0e2, 0.28))
-  const sun = new THREE.DirectionalLight(0xfff0d4, 1.15)
-  sun.position.set(-1.6, 6.5, -4)
-  sun.target.position.set(0, 0.5, 16)
+  scene.add(new THREE.HemisphereLight(0xfff4e6, 0xf0e2d0, mobile ? 0.85 : 0.72))
+  scene.add(new THREE.AmbientLight(0xfff3e8, mobile ? 0.38 : 0.28))
+  const sun = new THREE.DirectionalLight(0xfff3df, mobile ? 0.55 : 0.7)
+  sun.position.set(-2.2, 7.2, -6)
+  sun.target.position.set(0, 0.4, 18)
   scene.add(sun, sun.target)
   if (!mobile) {
-    sun.castShadow = true
-    sun.shadow.mapSize.set(2048, 2048)
-    sun.shadow.camera.near = 1
-    sun.shadow.camera.far = 55
-    sun.shadow.camera.left = -8
-    sun.shadow.camera.right = 8
-    sun.shadow.camera.top = 8
-    sun.shadow.camera.bottom = -8
-    sun.shadow.bias = -0.00035
-    sun.shadow.radius = 3
+    for (const z of [5, 13, 21, 31, 39]) {
+      const fill = new THREE.PointLight(0xffe7cc, 0.35, 14, 2)
+      fill.position.set(0, 2.6, z)
+      scene.add(fill)
+    }
   }
   const wellMat = new THREE.MeshBasicMaterial({ color: 0x3a3128 })
   function ceilingWell(x, z) {
@@ -503,21 +640,23 @@ export async function mountGallery({ canvas, cta, bar, track, placements = [], o
     ceilingWell(x, z)
     return light
   }
-  spot(0, 2.4, 0, 0.7, 3.58, 12, 0.55)
-  spot(2.2, 8.6, 3.6, 1.8, 8.8, 10, 0.38)
-  spot(2.2, 12.1, 3.4, 1.7, 12.2, 12, 0.42)
-  spot(2.2, 13.7, 3.6, 1.8, 13.8, 8, 0.4)
-  spot(0.2, 17.4, 0.1, 0.9, 18.4, 14, 0.36)
-  spot(-1.2, 26.4, -3.4, 1.3, 26.75, 8, 0.5)
-  const detailSpot = spot(0.04, 32.5, 0.04, 1.15, 33.28, mobile ? 10 : 16, 0.32)
+  spot(0, 2.4, 0, 0.7, 3.58, mobile ? 3 : 5, 0.5)
+  if (!mobile) {
+    spot(2.2, 8.6, 3.6, 1.7, 8.6, 3.5, 0.36)
+    spot(2.2, 12.1, 3.5, 1.7, 12.2, 4.5, 0.4)
+    spot(2.2, 13.7, 3.6, 1.8, 13.8, 3, 0.38)
+    spot(-1.2, 26.4, -3.5, 1.3, 26.75, 3.2, 0.48)
+  }
+  spot(0.2, 17.4, 0.1, 0.9, 18.4, mobile ? 3.5 : 5.5, 0.34)
+  const detailSpot = spot(0.04, 32.4, 0.04, 1.15, 33.28, mobile ? 4 : 7, 0.3)
   if (!mobile) {
     detailSpot.castShadow = true
     detailSpot.shadow.mapSize.set(1024, 1024)
     detailSpot.shadow.bias = -0.0004
   }
-  spot(0, 39.2, 0, 0.8, 40.45, 11, 0.5)
+  spot(0, 39.2, 0, 0.8, 40.45, mobile ? 3 : 4.5, 0.48)
   for (let z = 2; z < HALL.back; z += 3.2) ceilingWell(0, z)
-  const detailFill = new THREE.PointLight(0xffe8cc, 0.4, 5, 2)
+  const detailFill = new THREE.PointLight(0xffe8cc, mobile ? 0.15 : 0.28, 4.5, 2)
   detailFill.position.set(0.2, 2.4, 32.4)
   scene.add(detailFill)
 
@@ -546,9 +685,30 @@ export async function mountGallery({ canvas, cta, bar, track, placements = [], o
   contactShadow(0, 3.58, 2.1, 1.4)
   contactShadow(0.28, 18.55, 3.4, 1.9)
   contactShadow(0, 40.45, 4.4, 1.5)
+  const sunPatch = painted(128, 128, (g, w, h) => {
+    const grad = g.createRadialGradient(w / 2, h / 2, 4, w / 2, h / 2, w / 2)
+    grad.addColorStop(0, 'rgba(255,236,205,0.28)')
+    grad.addColorStop(1, 'rgba(255,236,205,0)')
+    g.fillStyle = grad
+    g.fillRect(0, 0, w, h)
+  })
+  function sunlight(x, z, w, d) {
+    const mesh = add(new THREE.Mesh(new THREE.PlaneGeometry(w, d), new THREE.MeshBasicMaterial({
+      map: sunPatch, transparent: true, depthWrite: false
+    })))
+    mesh.rotation.x = -Math.PI / 2
+    mesh.position.set(x, 0.03, z)
+    mesh.renderOrder = 1
+    fx.push(mesh)
+  }
+  if (!mobile) {
+    sunlight(0.3, 2.1, 2.4, 3.2)
+    sunlight(-0.4, 6.2, 1.8, 2.4)
+    sunlight(0.6, 16.8, 2.2, 2.8)
+  }
 
   const anchors = {
-    'entrance-table': { kind: 'stand', pos: [0.05, entranceTop, 3.42], rotY: Math.PI, h: 0.26 },
+    'entrance-table': { kind: 'stand', pos: [0.05, entranceTop, 3.42], rotY: Math.PI, h: 0.32 },
     'entrance-side': { kind: 'stand', pos: [-0.42, entranceTop, 3.78], rotY: Math.PI * 0.85, h: 0.2 },
     'wall-sun': { kind: 'wall', pos: [3.74, 1.95, 8.75], rotY: -Math.PI / 2, h: 0.78 },
     'wall-bloom': { kind: 'wall', pos: [3.74, 1.18, 9.2], rotY: -Math.PI / 2, h: 0.46 },
@@ -558,13 +718,13 @@ export async function mountGallery({ canvas, cta, bar, track, placements = [], o
     'wall-crow': { kind: 'wall', pos: [3.74, 1.35, 14.2], rotY: -Math.PI / 2, h: 0.5 },
     'center-riser': { kind: 'stand', pos: [-0.05, centerRiser, 18.35], rotY: -Math.PI / 2, h: 0.3 },
     'center-side': { kind: 'stand', pos: [0.78, centerSide, 19.15], rotY: -Math.PI / 2.4, h: 0.26 },
-    'mug-shelf': { kind: 'stand', pos: [-4.02, 1.32, 24.35], rotY: Math.PI / 2, h: 0.22 },
-    'mug-niche': { kind: 'stand', pos: [-4.0, 1.36, 26.75], rotY: Math.PI / 2, h: 0.18 },
-    'mug-shelf-2': { kind: 'stand', pos: [-4.02, 1.32, 29.1], rotY: Math.PI / 2, h: 0.18 },
-    'detail-hero': { kind: 'stand', pos: [0.04, detailTop, 33.18], rotY: Math.PI, h: 0.38 },
+    'mug-shelf': { kind: 'stand', pos: [-4.02, 1.32, 24.35], rotY: Math.PI / 2, h: 0.26 },
+    'mug-niche': { kind: 'stand', pos: [-4.0, 1.36, 26.75], rotY: Math.PI / 2, h: 0.24 },
+    'mug-shelf-2': { kind: 'stand', pos: [-4.02, 1.32, 29.1], rotY: Math.PI / 2, h: 0.24 },
+    'detail-hero': { kind: 'stand', pos: [-0.02, detailTop, 33.12], rotY: Math.PI, h: 0.42 },
     'detail-small': { kind: 'stand', pos: [1.28, smallTop, 33.9], rotY: Math.PI * 0.92, h: 0.22 },
-    'final-hero': { kind: 'stand', pos: [-0.35, finalTop, 40.35], rotY: Math.PI, h: 0.24 },
-    'final-side': { kind: 'stand', pos: [0.85, finalTop, 40.62], rotY: Math.PI, h: 0.22 }
+    'final-hero': { kind: 'stand', pos: [-0.35, finalTop, 40.35], rotY: Math.PI, h: 0.4 },
+    'final-side': { kind: 'stand', pos: [0.85, finalTop, 40.62], rotY: Math.PI, h: 0.34 }
   }
 
   const texCache = new Map()
@@ -589,149 +749,231 @@ export async function mountGallery({ canvas, cta, bar, track, placements = [], o
     }))
     return texCache.get(url)
   }
-  function tryDisc(img) {
-    const max = 480
+  // Edge-stopping cutout. A strong rim blocks the flood so pale glaze is not eaten.
+  // A second pass seals soft gaps only when the first mask is full of holes.
+  function cutoutCanvas(img) {
+    const max = mobile ? 480 : 640
     const scale = Math.min(1, max / Math.max(img.width, img.height))
-    const w = Math.max(2, Math.round(img.width * scale))
-    const h = Math.max(2, Math.round(img.height * scale))
+    const w = Math.max(8, Math.round(img.width * scale))
+    const h = Math.max(8, Math.round(img.height * scale))
     const src = document.createElement('canvas')
     src.width = w
     src.height = h
     const g = src.getContext('2d', { willReadFrequently: true })
     g.drawImage(img, 0, 0, w, h)
-    const image = g.getImageData(0, 0, w, h)
-    const d = image.data
+    const data = g.getImageData(0, 0, w, h).data
+    const N = w * h
+    const lum = new Uint8Array(N)
+    for (let i = 0; i < N; i++) lum[i] = (data[i * 4] * 0.25 + data[i * 4 + 1] * 0.59 + data[i * 4 + 2] * 0.16) | 0
+    const grad = new Uint16Array(N)
+    for (let y = 2; y < h - 2; y++) for (let x = 2; x < w - 2; x++) {
+      const i = y * w + x
+      const g1 = Math.abs(lum[i + 1] - lum[i - 1]) + Math.abs(lum[i + w] - lum[i - w])
+      const g2 = Math.abs(lum[i + 2] - lum[i - 2]) + Math.abs(lum[i + 2 * w] - lum[i - 2 * w])
+      grad[i] = Math.max(g1, g2 >> 1)
+    }
     const samples = []
-    const stepX = Math.max(1, Math.floor(w / 70))
-    const stepY = Math.max(1, Math.floor(h / 70))
-    const col = (x, y) => {
-      const i = (y * w + x) * 4
-      return [d[i], d[i + 1], d[i + 2]]
+    for (let x = 0; x < w; x += 3) { samples.push([data[x * 4], data[x * 4 + 1], data[x * 4 + 2]]); const j = ((h - 1) * w + x) * 4; samples.push([data[j], data[j + 1], data[j + 2]]) }
+    const mean = [0, 0, 0]
+    for (const s of samples) { mean[0] += s[0]; mean[1] += s[1]; mean[2] += s[2] }
+    mean[0] /= samples.length; mean[1] /= samples.length; mean[2] /= samples.length
+    const nearBorder = i => {
+      const o = i * 4
+      const dr = data[o] - mean[0]
+      const dg = data[o + 1] - mean[1]
+      const db = data[o + 2] - mean[2]
+      return dr * dr + dg * dg + db * db
     }
-    for (let x = 0; x < w; x += stepX) { samples.push(col(x, 0)); samples.push(col(x, h - 1)) }
-    for (let y = 0; y < h; y += stepY) { samples.push(col(0, y)); samples.push(col(w - 1, y)) }
-    const tol = 38
-    const near = c => {
-      for (let i = 0; i < samples.length; i++) {
-        const s = samples[i]
-        const dr = c[0] - s[0]
-        const dg = c[1] - s[1]
-        const db = c[2] - s[2]
-        if (dr * dr + dg * dg + db * db <= tol * tol) return true
+    function mask(edge, dilate, peel) {
+      const barrier = new Uint8Array(N)
+      for (let i = 0; i < N; i++) if (grad[i] >= edge) barrier[i] = 1
+      for (let n = 0; n < dilate; n++) {
+        const add = []
+        for (let y = 1; y < h - 1; y++) for (let x = 1; x < w - 1; x++) {
+          const i = y * w + x
+          if (barrier[i]) continue
+          if (barrier[i - 1] || barrier[i + 1] || barrier[i - w] || barrier[i + w]) add.push(i)
+        }
+        for (const i of add) barrier[i] = 1
       }
-      return false
+      const bg = new Uint8Array(N)
+      const q = []
+      const seed = (x, y) => {
+        const i = y * w + x
+        if (!barrier[i] && !bg[i]) { bg[i] = 1; q.push(i) }
+      }
+      for (let x = 0; x < w; x++) { seed(x, 0); seed(x, h - 1) }
+      for (let y = 0; y < h; y++) { seed(0, y); seed(w - 1, y) }
+      for (let qi = 0; qi < q.length; qi++) {
+        const i = q[qi]
+        const x = i % w
+        const y = (i / w) | 0
+        const tryN = (nx, ny) => {
+          if (nx < 0 || ny < 0 || nx >= w || ny >= h) return
+          const j = ny * w + nx
+          if (bg[j] || barrier[j]) return
+          bg[j] = 1
+          q.push(j)
+        }
+        tryN(x + 1, y); tryN(x - 1, y); tryN(x, y + 1); tryN(x, y - 1)
+      }
+      const fg = new Uint8Array(N)
+      for (let i = 0; i < N; i++) if (!bg[i]) fg[i] = 1
+      for (let n = 0; n < peel; n++) {
+        const drop = []
+        for (let y = 1; y < h - 1; y++) for (let x = 1; x < w - 1; x++) {
+          const i = y * w + x
+          if (!fg[i]) continue
+          if ((!fg[i - 1] || !fg[i + 1] || !fg[i - w] || !fg[i + w]) && nearBorder(i) < 42 * 42) drop.push(i)
+        }
+        for (const i of drop) fg[i] = 0
+      }
+      return fg
     }
-    const bg = new Uint8Array(w * h)
-    const qx = new Int32Array(w * h)
-    const qy = new Int32Array(w * h)
-    let qe = 0
-    const push = (x, y) => {
-      if (x < 0 || y < 0 || x >= w || y >= h) return
-      const p = y * w + x
-      if (bg[p] || !near(col(x, y))) return
-      bg[p] = 1
-      qx[qe] = x
-      qy[qe] = y
-      qe += 1
+    function largest(fg) {
+      const seen = new Uint8Array(N)
+      let best = []
+      for (let i0 = 0; i0 < N; i0++) {
+        if (!fg[i0] || seen[i0]) continue
+        const stack = [i0]
+        seen[i0] = 1
+        const comp = []
+        while (stack.length) {
+          const p = stack.pop()
+          comp.push(p)
+          const x = p % w
+          const y = (p / w) | 0
+          const step = j => { if (fg[j] && !seen[j]) { seen[j] = 1; stack.push(j) } }
+          if (x > 0) step(p - 1)
+          if (x < w - 1) step(p + 1)
+          if (y > 0) step(p - w)
+          if (y < h - 1) step(p + w)
+        }
+        if (comp.length > best.length) best = comp
+      }
+      return best
     }
-    for (let x = 0; x < w; x++) { push(x, 0); push(x, h - 1) }
-    for (let y = 0; y < h; y++) { push(0, y); push(w - 1, y) }
-    let qs = 0
-    while (qs < qe) {
-      const x = qx[qs]
-      const y = qy[qs]
-      qs += 1
-      push(x + 1, y); push(x - 1, y); push(x, y + 1); push(x, y - 1)
+    function score(fg) {
+      const comp = largest(fg)
+      if (!comp.length) return null
+      let minX = w, minY = h, maxX = 0, maxY = 0
+      for (const p of comp) {
+        const x = p % w
+        const y = (p / w) | 0
+        if (x < minX) minX = x
+        if (y < minY) minY = y
+        if (x > maxX) maxX = x
+        if (y > maxY) maxY = y
+      }
+      const bw = maxX - minX + 1
+      const bh = maxY - minY + 1
+      return { comp, minX, minY, maxX, maxY, fill: comp.length / (bw * bh), cover: comp.length / N }
     }
-    let minX = w
-    let minY = h
-    let maxX = 0
-    let maxY = 0
-    let count = 0
-    for (let p = 0; p < w * h; p++) {
-      if (bg[p]) continue
-      count += 1
-      const x = p % w
-      const y = (p / w) | 0
-      if (x < minX) minX = x
-      if (y < minY) minY = y
-      if (x > maxX) maxX = x
-      if (y > maxY) maxY = y
+    let chosen = score(mask(16, 1, 1))
+    const sealed = score(mask(14, 3, 3))
+    if (sealed && sealed.cover < 0.46 && (!chosen || sealed.fill > chosen.fill + 0.12)) chosen = sealed
+    if (!chosen || chosen.comp.length < 80) return null
+    const { comp, minX, minY, maxX, maxY } = chosen
+    const keep = new Uint8Array(N)
+    for (const p of comp) keep[p] = 1
+    const pad = 2
+    const x0 = Math.max(0, minX - pad)
+    const y0 = Math.max(0, minY - pad)
+    const x1 = Math.min(w - 1, maxX + pad)
+    const y1 = Math.min(h - 1, maxY + pad)
+    const cw = x1 - x0 + 1
+    const ch = y1 - y0 + 1
+    const out = document.createElement('canvas')
+    out.width = cw
+    out.height = ch
+    const og = out.getContext('2d')
+    const image = og.createImageData(cw, ch)
+    for (let y = 0; y < ch; y++) for (let x = 0; x < cw; x++) {
+      const p = (y0 + y) * w + (x0 + x)
+      const di = (y * cw + x) * 4
+      if (!keep[p]) continue
+      const s = p * 4
+      image.data[di] = data[s]
+      image.data[di + 1] = data[s + 1]
+      image.data[di + 2] = data[s + 2]
+      image.data[di + 3] = 255
     }
-    if (count < w * h * 0.18) return null
-    const bw = maxX - minX
-    const bh = maxY - minY
-    if (bw < 24 || bh < 24) return null
-    const ratio = bw / bh
-    if (ratio < 0.82 || ratio > 1.22) return null
-    const cx = (minX + maxX) / 2
-    const cy = (minY + maxY) / 2
-    const rx = bw / 2
-    const ry = bh / 2
-    let rays = 0
-    for (let i = 0; i < 24; i++) {
-      const a = (i / 24) * Math.PI * 2
-      const x = Math.round(cx + Math.cos(a) * rx * 0.72)
-      const y = Math.round(cy + Math.sin(a) * ry * 0.72)
-      if (x >= 0 && y >= 0 && x < w && y < h && !bg[y * w + x]) rays += 1
-    }
-    if (rays < 20) return null
-    const side = Math.max(bw, bh) + 4
-    const square = document.createElement('canvas')
-    square.width = square.height = side
-    const sg = square.getContext('2d')
-    sg.drawImage(src, minX, minY, bw, bh, (side - bw) / 2, (side - bh) / 2, bw, bh)
-    const tex = new THREE.CanvasTexture(square)
-    tex.colorSpace = THREE.SRGBColorSpace
-    tex.anisotropy = 8
-    disposables.push(tex)
-    return tex
+    og.putImageData(image, 0, 0)
+    return { canvas: out, aspect: cw / ch }
   }
 
-  const edgeMat = new THREE.MeshStandardMaterial({ color: 0xefe2d2, roughness: 0.86 })
+  function preparedCutout(url) {
+    const match = String(url).match(/\/images\/products\/([a-z0-9-]+)\.webp(?:\?.*)?$/i)
+    return match ? `/images/products/cutouts/${match[1]}.png` : null
+  }
+  function discCanvas(img) {
+    const size = mobile ? 420 : 560
+    const c = document.createElement('canvas')
+    c.width = size
+    c.height = size
+    const g = c.getContext('2d')
+    g.beginPath()
+    g.arc(size / 2, size / 2, size / 2 - 1, 0, Math.PI * 2)
+    g.clip()
+    const scale = Math.max(size / img.width, size / img.height)
+    const dw = img.width * scale
+    const dh = img.height * scale
+    g.drawImage(img, (size - dw) / 2, (size - dh) / 2, dw, dh)
+    return c
+  }
   async function placeOne(placement) {
     const anchor = anchors[placement.slot]
     if (!anchor || !placement.image) return
-    let tex = null
-    let disc = false
-    try {
-      if (anchor.kind === 'wall') {
-        const img = await loadImage(placement.image)
-        tex = tryDisc(img)
-        disc = !!tex
-      }
-      if (!tex) tex = await loadTexture(placement.image)
-    } catch { return }
+    let source = null
+    let aspect = 1
+    const ready = preparedCutout(placement.image)
+    if (ready) {
+      try {
+        const img = await loadImage(ready)
+        source = img
+        aspect = img.width / img.height
+      } catch { source = null }
+    }
+    if (!source) {
+      let img = null
+      try { img = await loadImage(placement.image) } catch { return }
+      const cut = cutoutCanvas(img)
+      if (cut) {
+        source = cut.canvas
+        aspect = cut.aspect
+      } else if (anchor.kind === 'wall') {
+        source = discCanvas(img)
+        aspect = 1
+      } else return
+    }
+    const tex = source instanceof HTMLCanvasElement ? new THREE.CanvasTexture(source) : new THREE.Texture(source)
+    tex.needsUpdate = true
+    tex.colorSpace = THREE.SRGBColorSpace
+    tex.anisotropy = 4
+    tex.premultiplyAlpha = false
+    disposables.push(tex)
     const [x, y, z] = anchor.pos
-    let mesh
-    if (disc) {
-      mesh = new THREE.Mesh(new THREE.CircleGeometry(anchor.h / 2, 40), new THREE.MeshBasicMaterial({
-        map: tex, transparent: true, alphaTest: 0.4, side: THREE.DoubleSide
-      }))
-      mesh.position.set(x, y, z)
-      const ring = add(new THREE.Mesh(new THREE.TorusGeometry(anchor.h / 2 + 0.012, 0.012, 6, 32), stoneDark))
-      ring.position.set(x, y, z)
-      ring.rotation.y = anchor.rotY
-      mesh.userData.depthMap = tex
-    } else {
-      const aspect = tex.image ? tex.image.width / tex.image.height : 1
-      const height = anchor.h
-      const width = THREE.MathUtils.clamp(height * aspect, height * 0.55, anchor.kind === 'wall' ? height * 0.9 : height * 1.7)
-      const photo = new THREE.MeshBasicMaterial({ map: tex })
-      mesh = new THREE.Mesh(new THREE.BoxGeometry(width, height, 0.02), [edgeMat, edgeMat, edgeMat, edgeMat, photo, photo])
-      mesh.position.set(x, y + (anchor.kind === 'wall' ? 0 : height / 2), z)
-      const shade = add(new THREE.Mesh(new THREE.PlaneGeometry(width * 1.15, height * 0.28), new THREE.MeshBasicMaterial({ map: shadowTex, transparent: true, depthWrite: false })))
+    const height = anchor.h
+    const width = height * aspect
+    const geo = new THREE.PlaneGeometry(width, height)
+    geo.translate(0, anchor.kind === 'wall' ? 0 : height / 2, 0)
+    const mesh = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({
+      map: tex, transparent: true, alphaTest: 0.25, side: THREE.DoubleSide
+    }))
+    mesh.position.set(x, y, z)
+    mesh.rotation.y = anchor.rotY
+    mesh.userData.slug = placement.active ? placement.slug : ''
+    mesh.userData.slot = placement.slot
+    mesh.userData.depthMap = tex
+    add(mesh, tex)
+    if (anchor.kind !== 'wall') {
+      const shade = add(new THREE.Mesh(new THREE.PlaneGeometry(width * 0.85, Math.max(0.05, width * 0.22)), new THREE.MeshBasicMaterial({ map: shadowTex, transparent: true, depthWrite: false })))
       shade.rotation.x = -Math.PI / 2
       shade.position.set(x, y + 0.012, z)
       shade.renderOrder = 1
       fx.push(shade)
-      mesh.userData.depthMap = whiteTex
     }
-    mesh.rotation.y = anchor.rotY
-    mesh.userData.slug = placement.active ? placement.slug : ''
-    mesh.userData.slot = placement.slot
-    add(mesh, mesh.userData.depthMap)
-    products.push({ mesh, base: anchor.rotY, phase: x + z, slot: placement.slot })
+    products.push({ mesh, base: anchor.rotY, phase: x + z, slot: placement.slot, wall: anchor.kind === 'wall' })
   }
   await Promise.all(placements.filter(item => item?.image).map(placeOne))
 
@@ -758,13 +1000,15 @@ export async function mountGallery({ canvas, cta, bar, track, placements = [], o
   let bokeh = null
   if (!mobile) {
     try {
-      const [{ EffectComposer }, { RenderPass }, { BokehPass }] = await Promise.all([
+      const [{ EffectComposer }, { RenderPass }, { BokehPass }, { UnrealBloomPass }] = await Promise.all([
         import('three/addons/postprocessing/EffectComposer.js'),
         import('three/addons/postprocessing/RenderPass.js'),
-        import('three/addons/postprocessing/BokehPass.js')
+        import('three/addons/postprocessing/BokehPass.js'),
+        import('three/addons/postprocessing/UnrealBloomPass.js')
       ])
       composer = new EffectComposer(renderer)
       composer.addPass(new RenderPass(scene, camera))
+      composer.addPass(new UnrealBloomPass(new THREE.Vector2(innerWidth, innerHeight), 0.1, 0.32, 0.92))
       bokeh = new BokehPass(scene, camera, { focus: 3, aperture: 0.0001, maxblur: 0.012 })
       bokeh.materialDepth.map = whiteTex
       bokeh.materialDepth.alphaTest = 0.35
@@ -822,22 +1066,30 @@ export async function mountGallery({ canvas, cta, bar, track, placements = [], o
     const past = window.scrollY > top + max + 8
     const p = THREE.MathUtils.clamp((window.scrollY - top) / max, 0, 1)
     const { i, t } = locate(p)
-    camera.position.copy(pushCamera(posCurve.getPoint((i + t) / keyCount)))
-    camera.lookAt(lookAtProgress(p))
-    camera.fov = fovAt(p)
+    const look = lookAtProgress(p)
+    const pos = posCurve.getPoint((i + t) / keyCount)
+    const portrait = innerWidth < innerHeight
+    if (portrait) {
+      const away = pos.clone().sub(look)
+      if (away.lengthSq() > 0.04) pos.addScaledVector(away.normalize(), 0.65)
+    }
+    camera.position.copy(pushCamera(pos))
+    camera.lookAt(look)
+    camera.fov = fovAt(p) * (portrait ? 1.3 : 1)
     camera.updateProjectionMatrix()
     const time = clocks.getElapsedTime()
     for (const item of products) {
+      if (item.wall) continue
       const dist = camera.position.distanceTo(item.mesh.position)
       const near = THREE.MathUtils.smoothstep(dist, 3.4, 1.15)
-      item.mesh.rotation.y = item.base + Math.sin(time * 0.7 + item.phase) * 0.045 * near
+      item.mesh.rotation.y = item.base + Math.sin(time * 0.7 + item.phase) * 0.04 * near
     }
     if (bokeh) {
       const detail = THREE.MathUtils.smoothstep(p, 0.66, 0.72) * (1 - THREE.MathUtils.smoothstep(p, 0.78, 0.83))
       const hero = anchors['detail-hero'].pos
       bokeh.uniforms.focus.value = camera.position.distanceTo(V(hero[0], hero[1] + 0.15, hero[2]))
-      bokeh.uniforms.aperture.value = 0.00012 + detail * 0.085
-      bokeh.uniforms.maxblur.value = 0.004 + detail * 0.012
+      bokeh.uniforms.aperture.value = 0.0001 + detail * 0.045
+      bokeh.uniforms.maxblur.value = 0.003 + detail * 0.01
     }
     const focus = focusSlot(p)
     if (focus !== lastFocus || past) {

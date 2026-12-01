@@ -135,7 +135,7 @@ useSeoMeta({
 <style scoped>
 .home { background: #e8e4de; color: #2f3a45; font-family: Farhang, Vazirmatn, sans-serif; }
 .walk { display: none; }
-.gl { position: fixed; inset: 0; width: 100vw; height: 100vh; display: block; z-index: 0; }
+.gl { position: fixed; inset: 0; width: 100vw; height: 100vh; display: block; z-index: 0; touch-action: pan-y; }
 .vignette { position: fixed; inset: 0; z-index: 1; pointer-events: none; background: radial-gradient(ellipse at 50% 50%, transparent 55%, rgba(40, 36, 32, .18) 100%); }
 .walk-bar { position: fixed; top: 0; left: 0; right: 0; z-index: 2; height: 64px; display: flex; align-items: center; justify-content: space-between; padding: 0 48px; }
 .walk-bar::after { content: ""; position: absolute; left: 48px; right: 48px; bottom: 0; height: 1px; background: rgba(47, 58, 69, .25); }
@@ -168,14 +168,18 @@ useSeoMeta({
   .walk { display: block; }
   .fallback { display: none; }
 }
-@media (max-width: 700px) {
+@media (max-width: 800px), (orientation: portrait) {
   .walk-bar { padding: 0 16px; height: 56px; }
   .walk-nav { display: none; }
+  .walk-brand { font-size: 20px; }
   .walk-cta { left: 50%; width: min(90vw, 360px); }
   .walk-cta h2 { font-size: 28px; }
   .walk-track { height: 780vh; }
-  .zone-label { right: 14px; bottom: 16px; }
-  .focus-card { left: 14px; bottom: 16px; }
+  .zone-label { left: 16px; right: 16px; top: 64px; bottom: auto; }
+  .zone-label span { font-size: 18px; }
+  .focus-card { left: 12px; right: 12px; bottom: 12px; max-width: none; padding: 14px 16px; }
+  .focus-card span { font-size: 17px; }
+  .focus-card small { font-size: 13px; }
 }
 @media (min-width: 700px) {
   .fallback-grid { grid-template-columns: repeat(3, 1fr); gap: 28px 18px; }

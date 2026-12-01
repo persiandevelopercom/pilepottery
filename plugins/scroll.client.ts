@@ -16,7 +16,14 @@ export default defineNuxtPlugin(() => {
     if (lenis || reducedMotion.matches) return
     // Native smooth-scroll fights Lenis and makes the scrub feel sticky.
     document.documentElement.style.scrollBehavior = 'auto'
-    lenis = new Lenis({ lerp: 0.078, smoothWheel: true, wheelMultiplier: 0.9, syncTouch: false })
+    const coarse = window.matchMedia('(pointer: coarse)').matches
+    lenis = new Lenis({
+      lerp: coarse ? 0.14 : 0.078,
+      smoothWheel: true,
+      wheelMultiplier: 0.9,
+      syncTouch: coarse,
+      syncTouchLerp: 0.09
+    })
     lenis.on('scroll', syncTriggers)
     gsap.ticker.add(tick)
     gsap.ticker.lagSmoothing(0)
