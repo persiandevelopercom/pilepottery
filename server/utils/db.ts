@@ -2,7 +2,8 @@ import Database from 'better-sqlite3'
 import { mkdirSync } from 'node:fs'
 import { join } from 'node:path'
 import { randomBytes } from 'node:crypto'
-import type { Product, Order } from '../../shared'
+import type { Product, Order, GalleryPlacement } from '../../shared'
+import { gallerySlots, galleryZones } from '../../shared'
 
 const dir = process.env.DATA_DIR || join(process.cwd(), '.data')
 let instance: Database.Database | undefined
@@ -72,11 +73,46 @@ export function db() {
   // The studio is ceramic, not clay. Refresh copy that was stored with the old word.
   instance.prepare("UPDATE products SET description = REPLACE(description, 'سفال', 'سرامیک') WHERE description LIKE '%سفال%'").run()
   instance.prepare("UPDATE products SET name = REPLACE(name, 'سفال', 'سرامیک') WHERE name LIKE '%سفال%'").run()
+  instance.exec(`CREATE TABLE IF NOT EXISTS gallery_slots (
+    slot TEXT PRIMARY KEY,
+    product_id INTEGER REFERENCES products(id) ON DELETE SET NULL
+  )`)
+  // Seed each architectural slot once. Later admin edits keep the same slot key.
+  const insertSlot = instance.prepare(`INSERT INTO gallery_slots (slot, product_id)
+    SELECT @slot, (SELECT id FROM products WHERE slug = @slug)
+    WHERE NOT EXISTS (SELECT 1 FROM gallery_slots WHERE slot = @slot)`)
+  instance.transaction(() => {
+    for (const slot of gallerySlots) insertSlot.run({ slot: slot.slot, slug: slot.slug || '' })
+  })()
   return instance
 }
 export const publicProducts = () => db().prepare('SELECT * FROM products WHERE active = 1 ORDER BY featured DESC, id ASC').all() as Product[]
 export const allProducts = () => db().prepare('SELECT * FROM products ORDER BY id DESC').all() as Product[]
 export const productById = (id: number) => db().prepare('SELECT * FROM products WHERE id = ?').get(id) as Product | undefined
+export function galleryPlacements(): GalleryPlacement[] {
+  const rows = db().prepare(`SELECT s.slot AS slot, p.id AS id, p.slug AS slug, p.name AS name, p.image AS image,
+    p.price AS price, p.category AS category, p.active AS active
+    FROM gallery_slots s LEFT JOIN products p ON p.id = s.product_id`).all() as { slot: string; id: number | null; slug: string | null; name: string | null; image: string | null; price: number | null; category: string | null; active: number | null }[]
+  const bySlot = new Map(rows.map(row => [row.slot, row]))
+  return gallerySlots.map(slot => {
+    const row = bySlot.get(slot.slot)
+    const zoneName = galleryZones.find(zone => zone.key === slot.zone)?.name || slot.zone
+    const product = row?.id ? { id: row.id, slug: row.slug || '', name: row.name || '', image: row.image || '', price: row.price || 0, category: row.category || '', active: row.active || 0 } : null
+    return { slot: slot.slot, zone: slot.zone, zoneName, title: slot.title, detail: slot.detail, product }
+  })
+}
+export function saveGalleryPlacements(slots: { slot: string; productId: number | null }[]) {
+  const known = new Set<string>(gallerySlots.map(slot => slot.slot))
+  for (const row of slots) {
+    if (!known.has(row.slot)) throw createError({ statusCode: 400, statusMessage: 'جایگاه گالری معتبر نیست.' })
+    if (row.productId != null && !productById(row.productId)) throw createError({ statusCode: 400, statusMessage: 'محصول انتخاب‌شده پیدا نشد.' })
+  }
+  const update = db().prepare('UPDATE gallery_slots SET product_id = ? WHERE slot = ?')
+  db().transaction(() => {
+    for (const row of slots) update.run(row.productId, row.slot)
+  })()
+  return galleryPlacements()
+}
 export const orderByCode = (code: string) => db().prepare('SELECT * FROM orders WHERE code = ?').get(code) as Order | undefined
 export const newOrderCode = () => 'PL-' + randomBytes(5).toString('hex').toUpperCase()
 export function releaseOrder(order: Order, status: 'failed' | 'expired' | 'cancelled') {
